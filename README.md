@@ -5,11 +5,11 @@ My solutions for [Advent of Code 2026](https://adventofcode.com/2026), in TypeSc
 ```
 src/
   day01/
-    index.ts        part1(input) and part2(input)
+    solution.ts     part1() and part2(), each prints its answer
     input.txt       your puzzle input (git-ignored)
   ...
   day12/
-run.ts            runs one day against input.txt, with timings
+run.ts            runs one day: bun day 1
 ```
 
 ## Setup
@@ -21,13 +21,13 @@ bun install
 ## Each day
 
 1. Paste your puzzle input into `src/dayNN/input.txt`.
-2. Solve `part1` and `part2` in `src/dayNN/index.ts`.
+2. Solve `part1` and `part2` in `src/dayNN/solution.ts`.
 
 ## Commands
 
 | Command | What it does |
 | --- | --- |
-| `bun day 1` | Run day 1 against your input |
+| `bun day 1` | Run day 1 |
 | `bun dev 1` | Same, and run again on every save |
 | `bun typecheck` | Type-check everything with `tsc` |
 
