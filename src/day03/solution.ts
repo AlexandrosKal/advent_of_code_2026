@@ -21,17 +21,47 @@ function solve(part2 = false) {
 
   let squares = 0;
   for (const t of trees) {
-    const coords = JSON.parse(t);
-    let step = 1;
-    while (step + coords[0] < mat.length && step + coords[1] < mat[0].length) {
-      const possibleCorners = [
-        [coords[0] + step, coords[1]],
-        [coords[0], coords[1] + step],
-        [coords[0] + step, coords[1] + step],
-      ].map((c) => JSON.stringify(c));
-      if (possibleCorners.every((c) => trees.has(c))) squares++;
-      step++;
+    squares += findSquares(t, mat, trees, part2);
+  }
+  return squares;
+}
+
+function findSquares(
+  source: string,
+  mat: string[][],
+  trees: Set<string>,
+  part2: boolean,
+): number {
+  const [si, sj] = JSON.parse(source);
+  let step = 1;
+  let squares = 0;
+  while (step < mat.length) {
+    const dirs = [
+      [0, 1],
+      [1, 0],
+      [0, -1],
+    ];
+    const rotDir = [
+      [1, 0],
+      [0, -1],
+      [-1, 0],
+    ];
+    const rotMax = part2 ? mat.length : 0;
+    for (let rot = 0; rot <= rotMax; rot++) {
+      let [pi, pj] = [si, sj];
+      const corners = [];
+      for (let i = 0; i < dirs.length; i++) {
+        const [di, dj] = dirs[i];
+        const next = [pi + di * step, pj + dj * step];
+        const [ri, rj] = rotDir[i];
+        next[0] = next[0] + ri * rot;
+        next[1] = next[1] + rj * rot;
+        corners.push(next);
+        [pi, pj] = next;
+      }
+      if (corners.every((c) => trees.has(JSON.stringify(c)))) squares++;
     }
+    step++;
   }
   return squares;
 }
