@@ -1,12 +1,11 @@
 import { readFileSync } from "fs";
 
 function parse(part2 = false) {
-  const input = readFileSync("src/day04/input.txt", "utf-8");
-  const parsed = input
-    .split("\n")
+  const input = readFileSync("src/day05/input.txt", "utf-8");
+  return input
+    .split(" ")
     .filter(Boolean)
-    .map((l) => String(l).trim());
-  return part2 ? [parsed.join("")] : parsed;
+    .map((b) => String(b).trim());
 }
 
 function findPattern(barcode: string) {
